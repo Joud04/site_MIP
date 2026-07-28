@@ -1,0 +1,46 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Playwright / MCP temp captures
+.playwright-mcp/
+
+# Internal exports & sensitive data — MUST NOT be published to the public repo
+trello.json
+wix-structure-map.json
+
+# Internship-report artifacts (kept locally, not part of the showcase site)
+GUIDE_REDACTION_RAPPORT_DE_STAGE_M1.pdf
+RAPPORT_DE_STAGE_IPSSI.*
+gen_diagrams.mjs
+md2docx.mjs
+docs/
+
+# Standalone design mockups & reference screenshots (source-of-truth for the DA v2, not shipped)
+mip_da_v2.html
+mip_faq.html
+mip_features.html
+mip_multilang.html
+home.jpeg
+rebuild-*.jpeg

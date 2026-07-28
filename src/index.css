@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── DA v2 design tokens (mip_da_v2.html :root) ──────────────
+     Kept as raw CSS variables so the art direction stays readable
+     and can be consumed outside Tailwind utilities. */
+  :root {
+    --stone: #2c2d2e;
+    --stone-mid: #4a4d52;
+    --stone-light: #6e7278;
+    --sage: #4a7c6f;
+    --sage-dark: #3a6459;
+    --sage-light: #eef4f2;
+    --sage-mid: #c2d9d4;
+    --sage-pale: #a8ccbe;
+    --slate: #3d5a73;
+    --slate-light: #ebf0f5;
+    --slate-mid: #b8ccdb;
+    --warm-white: #fafaf8;
+    --off-white: #f4f3f0;
+    --border: #e2e1dc;
+    --border-soft: #edecea;
+    --white: #ffffff;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow-xs: 0 1px 4px rgba(44, 45, 46, 0.07);
+    --shadow-sm: 0 2px 12px rgba(44, 45, 46, 0.08);
+    --shadow-md: 0 6px 28px rgba(44, 45, 46, 0.11);
+    --t: 0.22s ease;
+    /* dark hero gradient used across the artifacts */
+    --hero-gradient: linear-gradient(160deg, #2c3b3a 0%, #3d5248 45%, #2e4040 100%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink-soft font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-brand-300/60 text-brand-950;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 11px; }
+  ::-webkit-scrollbar-track { background: #eef3ef; }
+  ::-webkit-scrollbar-thumb {
+    background: #8dbfa6;
+    border: 3px solid #eef3ef;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #5e9c87; }
+}
+
+@layer components {
+  .container-edge {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50/70 px-3.5 py-1.5
+           text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
+           transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-cream shadow-lift hover:bg-brand-600 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply btn border border-brand-200 bg-white/70 text-brand-700 hover:border-brand-400 hover:bg-white hover:-translate-y-0.5;
+  }
+  .link-underline {
+    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current
+           after:transition-all after:duration-300 hover:after:w-full;
+  }
+  .card-surface {
+    @apply rounded-4xl border border-brand-100 bg-white/80 shadow-soft backdrop-blur-sm;
+  }
+
+  /* ── DA v2 component classes ─────────────────────────────── */
+  .da-container {
+    @apply mx-auto w-full max-w-da px-7;
+  }
+  .da-section {
+    @apply py-[72px] md:py-[88px];
+  }
+  .da-tag {
+    @apply mb-2.5 inline-block text-[11px] font-semibold uppercase tracking-[1.8px] text-sage;
+  }
+  .da-h2 {
+    @apply font-ui text-[clamp(24px,3vw,36px)] font-semibold leading-[1.18] tracking-[-0.2px] text-graphite;
+  }
+  .da-intro {
+    @apply mt-2.5 max-w-[540px] text-base leading-[1.75] text-graphite-light;
+  }
+  .da-btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-[7px] rounded-da px-6 py-3
+           text-sm font-semibold transition-all duration-200
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2;
+  }
+  .da-btn-primary {
+    @apply da-btn bg-sage text-white hover:-translate-y-px hover:bg-sage-dark hover:shadow-[0_4px_16px_rgba(74,124,111,.3)];
+  }
+  .da-btn-outline {
+    @apply da-btn border-[1.5px] border-line bg-transparent text-graphite hover:border-graphite-mid hover:bg-offw;
+  }
+  .da-btn-ghost {
+    @apply da-btn border border-white/25 bg-white/[.12] text-white hover:bg-white/[.22];
+  }
+  .da-card {
+    @apply rounded-da border border-line-soft bg-white transition-all duration-200;
+  }
+  .da-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[.07]
+           px-[11px] py-1 text-xs text-white/60;
+  }
+  .da-hero-bg {
+    background: var(--hero-gradient);
+  }
+}
