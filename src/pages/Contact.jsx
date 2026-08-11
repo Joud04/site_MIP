@@ -4,6 +4,7 @@ import Field from '../components/showcase/Field'
 import Consent from '../components/showcase/Consent'
 import Reveal from '../components/Reveal'
 import { useLang } from '../i18n/LanguageContext'
+import { apiEnabled, postJson } from '../lib/api'
 
 /**
  * Contact page — Trello [Site] auvUJSpy :
@@ -11,11 +12,10 @@ import { useLang } from '../i18n/LanguageContext'
  * and Trello [Site] JrYxyeH1, which replaces « L'équipe » with « Contact » in
  * the main menu.
  *
- * There is no contact endpoint in this repository, so the form validates and
- * confirms locally. Point ENDPOINT at the backend route to wire it up — the
- * submit handler already posts the payload as JSON.
+ * Posts to POST /api/contact when VITE_API_URL is configured (see src/lib/api).
+ * Without an API origin the form validates and confirms locally, so the static
+ * build keeps working.
  */
-const ENDPOINT = null
 const EMAIL = 'info@myimplantpassport.com'
 const PHONE = '+33 1 84 60 30 60'
 const ADDRESS = '83 boulevard Exelmans, 75016 Paris'
@@ -37,21 +37,21 @@ export default function Contact() {
   const [news, setNews] = useState(false)
   const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState(false)
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
   async function handleSubmit(e) {
     e.preventDefault()
     setBusy(true)
+    setErr(false)
     try {
-      if (ENDPOINT) {
-        await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...form, newsletter: news }),
-        })
+      if (apiEnabled()) {
+        await postJson('/api/contact', { ...form, terms, newsletter: news })
       }
       setSent(true)
+    } catch {
+      setErr(true)
     } finally {
       setBusy(false)
     }
@@ -62,6 +62,7 @@ export default function Contact() {
     setTerms(false)
     setNews(false)
     setSent(false)
+    setErr(false)
   }
 
   const subjects = [
@@ -158,6 +159,12 @@ export default function Contact() {
                     news={news}
                     onNews={setNews}
                   />
+
+                  {err && (
+                    <p role="alert" className="rounded-da bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+                      {tx('contact.error')}
+                    </p>
+                  )}
 
                   <button type="submit" disabled={busy} className="da-btn-primary w-full disabled:opacity-60">
                     {tx('contact.submit')}

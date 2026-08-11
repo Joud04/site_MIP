@@ -7,6 +7,7 @@ import Reveal from '../components/Reveal'
 import { useLang } from '../i18n/LanguageContext'
 import { useRegion } from '../context/RegionContext'
 import { TARGETS, PLANS, getPlan, getTarget, formatPrice, targetOfPlan } from '../data/pricing'
+import { apiEnabled, postJson } from '../lib/api'
 
 /**
  * Purchase form.
@@ -20,12 +21,11 @@ import { TARGETS, PLANS, getPlan, getTarget, formatPrice, targetOfPlan } from '.
  *   offered and are the only two accepted (see the CGV, article 4).
  * Trello [Site] gxu0mvHn : GDPR consent boxes, see components/showcase/Consent.
  *
- * No checkout endpoint exists in this repository: the form validates, shows the
- * running total in the visitor's HT/TTC mode and confirms locally. Point
- * ENDPOINT at the backend route to hand the payload over to Stripe/PayPal.
+ * Posts to POST /api/subscribe when VITE_API_URL is configured (see src/lib/api);
+ * the backend re-validates the profile-specific rules (order number vs SIRET,
+ * plan availability). Without an API origin the form validates, shows the running
+ * total in the visitor's HT/TTC mode and confirms locally.
  */
-const ENDPOINT = null
-
 const EMPTY = {
   firstname: '', lastname: '', email: '', phone: '',
   structure: '', ordre: '', siret: '', vat: '',
@@ -79,6 +79,7 @@ export default function Souscrire() {
   const [news, setNews] = useState(false)
   const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState(false)
 
   const target = getTarget(targetSlug) ?? TARGETS[0]
   const availablePlans = useMemo(() => PLANS.filter((p) => target.plans.includes(p.n)), [target])
@@ -95,6 +96,7 @@ export default function Souscrire() {
     e.preventDefault()
     if (!plan) return
     setBusy(true)
+    setErr(false)
     try {
       const payload = {
         target: target.slug,
@@ -102,16 +104,15 @@ export default function Souscrire() {
         vatMode,
         payment,
         newsletter: news,
+        terms,
         ...form,
       }
-      if (ENDPOINT) {
-        await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        })
+      if (apiEnabled()) {
+        await postJson('/api/subscribe', payload)
       }
       setSent(true)
+    } catch {
+      setErr(true)
     } finally {
       setBusy(false)
     }
@@ -321,6 +322,12 @@ export default function Souscrire() {
               <div className="mt-5">
                 <Consent cgv={terms} onCgv={setTerms} news={news} onNews={setNews} />
               </div>
+
+              {err && (
+                <p role="alert" className="mt-4 rounded-da bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+                  {tx('sub.error')}
+                </p>
+              )}
 
               <button type="submit" disabled={!plan || busy} className="da-btn-primary mt-4 w-full disabled:opacity-50">
                 {tx('sub.submit')}

@@ -45,6 +45,7 @@ export const siteKeys = {
     'sub.recap': 'Récapitulatif', 'sub.noplan': 'Sélectionnez une formule ci-dessus.',
     'sub.sent.h': 'Demande enregistrée', 'sub.sent.p': 'Merci — notre équipe vous transmet le lien de paiement sécurisé et vos accès sous 24 h ouvrées.',
     'sub.sent.again': 'Faire une autre demande',
+    'sub.error': "L'envoi a échoué. Vérifiez vos informations et réessayez.",
     'sub.required': 'Champ obligatoire',
     'sub.reassure1': 'Sans engagement', 'sub.reassure2': 'Résiliable à tout moment', 'sub.reassure3': 'Paiement sécurisé',
 
@@ -68,6 +69,7 @@ export const siteKeys = {
     'contact.submit': 'Envoyer le message',
     'contact.sent.h': 'Message envoyé', 'contact.sent.p': 'Merci pour votre message — nous revenons vers vous sous 24 h ouvrées.',
     'contact.sent.again': 'Écrire un autre message',
+    'contact.error': "L'envoi a échoué. Vérifiez vos informations et réessayez.",
     'contact.side.h': 'Nous joindre directement', 'contact.side.hours': 'Lundi – vendredi, 9 h – 18 h',
     'contact.side.address': 'Adresse',
 
@@ -128,6 +130,7 @@ export const siteKeys = {
     'sub.recap': 'Summary', 'sub.noplan': 'Select a plan above.',
     'sub.sent.h': 'Request received', 'sub.sent.p': 'Thank you — our team will send your secure payment link and credentials within 24 working hours.',
     'sub.sent.again': 'Submit another request',
+    'sub.error': 'Something went wrong. Please check your details and try again.',
     'sub.required': 'Required field',
     'sub.reassure1': 'No commitment', 'sub.reassure2': 'Cancel anytime', 'sub.reassure3': 'Secure payment',
 
@@ -149,6 +152,7 @@ export const siteKeys = {
     'contact.submit': 'Send message',
     'contact.sent.h': 'Message sent', 'contact.sent.p': 'Thank you for your message — we will get back to you within 24 working hours.',
     'contact.sent.again': 'Write another message',
+    'contact.error': 'Something went wrong. Please check your details and try again.',
     'contact.side.h': 'Reach us directly', 'contact.side.hours': 'Monday – Friday, 9am – 6pm',
     'contact.side.address': 'Address',
 
@@ -207,6 +211,7 @@ export const siteKeys = {
     'sub.recap': 'Resumen', 'sub.noplan': 'Seleccione un plan arriba.',
     'sub.sent.h': 'Solicitud registrada', 'sub.sent.p': 'Gracias — nuestro equipo le enviará el enlace de pago seguro y sus accesos en 24 h laborables.',
     'sub.sent.again': 'Enviar otra solicitud',
+    'sub.error': 'Se produjo un error. Verifique sus datos e inténtelo de nuevo.',
     'sub.required': 'Campo obligatorio',
     'sub.reassure1': 'Sin compromiso', 'sub.reassure2': 'Cancelable cuando quiera', 'sub.reassure3': 'Pago seguro',
 
@@ -228,6 +233,7 @@ export const siteKeys = {
     'contact.submit': 'Enviar el mensaje',
     'contact.sent.h': 'Mensaje enviado', 'contact.sent.p': 'Gracias por su mensaje — le responderemos en 24 h laborables.',
     'contact.sent.again': 'Escribir otro mensaje',
+    'contact.error': 'Se produjo un error. Verifique sus datos e inténtelo de nuevo.',
     'contact.side.h': 'Contáctenos directamente', 'contact.side.hours': 'Lunes – viernes, 9 h – 18 h',
     'contact.side.address': 'Dirección',
 

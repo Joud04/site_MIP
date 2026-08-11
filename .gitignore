@@ -23,8 +23,18 @@ dist-ssr
 *.sln
 *.sw?
 
+# Claude Code workspace
+.claude/
+
 # Playwright / MCP temp captures
 .playwright-mcp/
+
+# Playwright E2E artifacts
+test-results/
+playwright-report/
+blob-report/
+.last-run.json
+playwright/.cache/
 
 # Internal exports & sensitive data — MUST NOT be published to the public repo
 trello.json

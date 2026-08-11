@@ -6,7 +6,6 @@ import ScrollToTop from './components/ScrollToTop'
 import Landing from './pages/Landing'
 import Fonctionnalites from './pages/Fonctionnalites'
 import Faq from './pages/Faq'
-import Equipe from './pages/Equipe'
 import Souscrire from './pages/Souscrire'
 import Contact from './pages/Contact'
 import Evenements from './pages/Evenements'
@@ -66,17 +65,16 @@ export default function App() {
             <Route path="/mentions-legales" element={<Page><Legal id="mentions-legales" /></Page>} />
             <Route path="/confidentialite" element={<Page><Legal id="confidentialite" /></Page>} />
 
-            {/*
-              « L'équipe » is no longer linked from the nav or the footer
-              (Trello [Site] JrYxyeH1) but the route is kept so existing
-              bookmarks and inbound links keep resolving instead of 404-ing.
-            */}
-            <Route path="/equipe" element={<Page><Equipe /></Page>} />
-
             {/* Legacy / convenience aliases — pricing lives on the landing page */}
             <Route path="/tarifs" element={<Navigate to="/#tarifs" replace />} />
             <Route path="/nous-contacter" element={<Navigate to="/contact" replace />} />
             <Route path="/evenement" element={<Navigate to="/evenements" replace />} />
+            {/*
+              « L'équipe » page removed (Trello [Site] JrYxyeH1). The route now
+              redirects to the home page so existing bookmarks and inbound links
+              resolve instead of 404-ing.
+            */}
+            <Route path="/equipe" element={<Navigate to="/" replace />} />
             <Route path="*" element={<Page><NotFound /></Page>} />
           </Routes>
         </AnimatePresence>
