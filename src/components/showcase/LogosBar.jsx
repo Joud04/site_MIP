@@ -1,6 +1,6 @@
 import { useLang } from '../../i18n/LanguageContext'
 
-const PMS = ['WeClever', 'Logos', 'Veasy', 'Julie Solutions']
+const PMS = ['WeClever', 'Logos', 'Oralys']
 
 export default function LogosBar() {
   const { tx } = useLang()

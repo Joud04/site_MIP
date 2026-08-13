@@ -8,6 +8,11 @@ import { Link } from 'react-router-dom'
 export default function BrandMark({ light = false, onClick, className = '' }) {
   return (
     <Link to="/" onClick={onClick} className={`group inline-flex items-center gap-2.5 ${className}`}>
+      {/* Trello [Landing] « Header — logo MIP en haut à gauche » : EN ATTENTE de l'asset.
+          Quand le logo officiel sera déposé dans `public/` (ex. public/logo.svg,
+          carré ~36×36px, fond transparent), remplacer le bloc <span> ci-dessous par :
+            <img src="/logo.svg" alt="My Implant Passport" className="h-9 w-9 shrink-0" />
+          (le wordmark texte à droite peut alors être retiré si le logo l'inclut). */}
       <span
         className={`grid h-9 w-9 shrink-0 place-items-center rounded-[9px] transition-transform duration-200 group-hover:-rotate-6
                     ${light ? 'bg-sage-pale/15 text-sage-pale' : 'bg-sage text-white'}`}

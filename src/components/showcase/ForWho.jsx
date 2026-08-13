@@ -3,9 +3,12 @@ import Reveal from '../Reveal'
 import Rich from './Rich'
 import { useLang } from '../../i18n/LanguageContext'
 
+// `lines` = number of ✓ bullets for this audience (Trello [Landing] tickets:
+// chirurgiens-dentistes = 7 puces, laboratoires = 4 puces). Both CTAs point to
+// the subscription page (« souscrire »).
 const AUDIENCES = [
-  { key: 'ch', icon: '🦷', accent: 'from-sage to-sage-mid', cta: '/souscrire', primary: true },
-  { key: 'lb', icon: '🔬', accent: 'from-sage-mid to-sage-pale', cta: '#cta', primary: false },
+  { key: 'ch', icon: '🦷', accent: 'from-sage to-sage-mid', cta: '/souscrire', primary: true, lines: 7 },
+  { key: 'lb', icon: '🔬', accent: 'from-sage-mid to-sage-pale', cta: '/souscrire', primary: false, lines: 4 },
 ]
 
 export default function ForWho() {
@@ -31,7 +34,7 @@ export default function ForWho() {
                 <p className="mb-[18px] text-[13px] leading-[1.7] text-graphite-light">{tx(`fw.${a.key}.p`)}</p>
 
                 <ul className="mb-[22px] flex flex-col gap-[7px]">
-                  {[1, 2, 3, 4, 5].map((n) => (
+                  {Array.from({ length: a.lines }, (_, k) => k + 1).map((n) => (
                     <li key={n} className="flex items-start gap-2 text-[13px] text-graphite">
                       <span className="mt-px shrink-0 font-bold text-sage" aria-hidden>✓</span>
                       {tx(`fw.${a.key}.l${n}`)}
@@ -39,11 +42,9 @@ export default function ForWho() {
                   ))}
                 </ul>
 
-                {a.primary ? (
-                  <Link to={a.cta} className="da-btn-primary">{tx(`fw.${a.key}.cta`)}</Link>
-                ) : (
-                  <a href={a.cta} className="da-btn-outline">{tx(`fw.${a.key}.cta`)}</a>
-                )}
+                <Link to={a.cta} className={a.primary ? 'da-btn-primary' : 'da-btn-outline'}>
+                  {tx(`fw.${a.key}.cta`)}
+                </Link>
               </article>
             </Reveal>
           ))}

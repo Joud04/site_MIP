@@ -3,7 +3,7 @@ import Reveal from '../Reveal'
 import Rich from './Rich'
 import { useLang } from '../../i18n/LanguageContext'
 
-const ICONS = ['📲', '☁️', '🔗', '📊', '🛡️', '🤝']
+const ICONS = ['📲', '☁️', '🔗', '📦', '🛡️', '🤝', '🪪', '🦷']
 
 /** The 6-tile feature grid shared by mip_da_v2.html and mip_multilang.html. */
 export default function FeatureGrid({ withLink = true }) {
