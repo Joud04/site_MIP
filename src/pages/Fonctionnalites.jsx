@@ -95,13 +95,9 @@ export default function Fonctionnalites() {
 
   return (
     <>
-      <PageHeader crumb={tx('nav.features')} title={tx('fp.title')} sub={tx('fp.sub')}>
-        <div className="flex flex-wrap gap-2">
-          {f.chips.map((c) => (
-            <span key={c} className="da-chip">{c}</span>
-          ))}
-        </div>
-      </PageHeader>
+      {/* Trello [Page Fonctionnalités] « Bannière verte — retirer les 4 infos » :
+          les chips affichées dans l'ovale sous le texte ont été retirées. */}
+      <PageHeader crumb={tx('nav.features')} title={tx('fp.title')} sub={tx('fp.sub')} />
 
       <JumpNav items={f.jump} active={active} />
 
@@ -148,9 +144,11 @@ export default function Fonctionnalites() {
           className={`scroll-mt-[120px] border-b border-line-soft py-16 md:py-20 ${b.alt ? 'bg-offw' : ''}`}
         >
           <div className="da-container">
-            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              <Reveal className={b.reverse ? 'lg:order-2' : ''}>
-                <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[2px] text-sage-mid">{b.num}</div>
+            {/* When a block has no visual (Trello « retirer l'image/photo »), the
+                text spans the full width instead of a 2-column split. */}
+            <div className={`grid items-center gap-10 ${b.visual ? 'lg:grid-cols-2 lg:gap-16' : ''}`}>
+              <Reveal className={b.visual && b.reverse ? 'lg:order-2' : ''}>
+                {b.num && <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[2px] text-sage-mid">{b.num}</div>}
                 <h2 className="mb-3 whitespace-pre-line font-ui text-[clamp(20px,2.5vw,28px)] font-semibold leading-[1.2] text-graphite">
                   {b.title}
                 </h2>
@@ -178,12 +176,16 @@ export default function Fonctionnalites() {
                   </div>
                 )}
 
-                <Link to="/souscrire" className="da-btn-primary">{f.subscribe} →</Link>
+                {!b.noSubscribe && (
+                  <Link to="/souscrire" className="da-btn-primary">{f.subscribe} →</Link>
+                )}
               </Reveal>
 
-              <Reveal delay={0.08} className={b.reverse ? 'lg:order-1' : ''}>
-                <FeatureVisual name={b.visual} />
-              </Reveal>
+              {b.visual && (
+                <Reveal delay={0.08} className={b.reverse ? 'lg:order-1' : ''}>
+                  <FeatureVisual name={b.visual} />
+                </Reveal>
+              )}
             </div>
           </div>
         </section>
