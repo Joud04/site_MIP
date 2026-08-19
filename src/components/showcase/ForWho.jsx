@@ -4,10 +4,11 @@ import Rich from './Rich'
 import { useLang } from '../../i18n/LanguageContext'
 
 // `lines` = number of ✓ bullets for this audience (Trello [Landing] tickets:
-// chirurgiens-dentistes = 7 puces, laboratoires = 4 puces). Both CTAs point to
-// the subscription page (« souscrire »).
+// chirurgiens-dentistes = 6 puces après retrait de « Conformité Décret 2015 »,
+// laboratoires = 4 puces). Both CTAs point to the subscription page
+// (« souscrire »).
 const AUDIENCES = [
-  { key: 'ch', icon: '🦷', accent: 'from-sage to-sage-mid', cta: '/souscrire', primary: true, lines: 7 },
+  { key: 'ch', icon: '🦷', accent: 'from-sage to-sage-mid', cta: '/souscrire', primary: true, lines: 6 },
   { key: 'lb', icon: '🔬', accent: 'from-sage-mid to-sage-pale', cta: '/souscrire', primary: false, lines: 4 },
 ]
 

@@ -47,11 +47,11 @@ export default function CtaSection() {
           <p className="mt-2.5 text-xs leading-[1.6] text-graphite-light">{tx('cta.reassure')}</p>
         </div>
 
+        {/* Trello [Landing] « Bas de page — retirer mentions décret/MDR/adresse » :
+            seules la garantie d'hébergement France (cta.t1) reste ; les mentions
+            Décret (cta.t2), MDR (cta.t3) et l'adresse postale ont été retirées. */}
         <div className="mt-5 flex flex-wrap justify-center gap-4 text-xs text-graphite-light">
           <span>🇫🇷 {tx('cta.t1')}</span>
-          <span>⚖️ {tx('cta.t2')}</span>
-          <span>🇪🇺 {tx('cta.t3')}</span>
-          <span>📍 83 Bd Exelmans, Paris 75016</span>
         </div>
       </Reveal>
     </section>
