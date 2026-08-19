@@ -12,7 +12,7 @@ const fr = {
   praticien: {
     lead: 'Vous posez des implants et vous êtes seul responsable, devant vos patients comme devant l’ANSM, de la traçabilité de chaque dispositif. MIP transforme cette obligation en un geste de trois secondes au fauteuil.',
     needs: [
-      'Remettre à chaque patient un passeport implantaire conforme au Décret n°2015-1171, sans y passer vos soirées.',
+      'Remettre à chaque patient un passeport implantaire conforme, sans que vous ou votre équipe y passiez du temps.',
       'Retrouver en quelques secondes tous les patients porteurs d’un lot rappelé par le fabricant.',
       'Prouver, en cas de litige, quel dispositif a été posé, quand, et avec quelles caractéristiques.',
       'Suivre votre stock d’implants sans tableur parallèle ni rupture au dernier moment.',
@@ -23,7 +23,7 @@ const fr = {
       'Historique patient complet avec pièces jointes PDF (radios, comptes rendus).',
       'Matériovigilance : liste nominative des patients concernés par un lot, en un clic.',
       'Suivi du stock et alertes de péremption.',
-      'Partage sécurisé d’un dossier avec un confrère par QR code.',
+      'Partage sécurisé d’un dossier ou d’un acte avec un confrère ou votre laboratoire de prothèse.',
     ],
     compliance: ['Décret n°2015-1171', 'Règlement (UE) 2017/745 (MDR)', 'RGPD', 'Hébergement HDS en France'],
     note: 'La formule Praticien couvre un cabinet jusqu’à 249 patients ; au-delà, la formule Praticien + lève la limite et inclut l’interconnexion API.',
