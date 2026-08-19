@@ -45,7 +45,7 @@ GUIDE_REDACTION_RAPPORT_DE_STAGE_M1.pdf
 RAPPORT_DE_STAGE_IPSSI.*
 gen_diagrams.mjs
 md2docx.mjs
-docs/
+docs/figures/
 
 # Standalone design mockups & reference screenshots (source-of-truth for the DA v2, not shipped)
 mip_da_v2.html

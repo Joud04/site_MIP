@@ -1,7 +1,30 @@
 # My Implant Passport — site vitrine
 
-Site vitrine React + Vite + Tailwind CSS, construit à partir des artefacts HTML
-officiels placés à la racine du dépôt :
+## En bref
+
+Site **vitrine** de My Implant Passport (traçabilité implantaire pour chirurgiens-dentistes
+et laboratoires de prothèses). SPA **React 19 + Vite 8 + Tailwind CSS v3**, routée par
+`react-router-dom`, animée par `framer-motion`. Internationalisation **maison FR / EN / ES**
+(contexte React + `localStorage`, sans dépendance). La landing (`/`) est assemblée à partir
+de composants `showcase/` ; la page Fonctionnalités et les fiches produit sont **pilotées par
+les données** (`src/data/`). Les prix (`src/data/pricing.js`) s'affichent en **HT ou TTC**
+selon la région détectée côté navigateur (fuseau horaire, sans geo-IP). Un petit **back-end
+Node** zéro-dépendance (`server/`) valide et acquitte les formulaires contact / souscription
+(notification en *stub*, aucun secret requis). Tests : **Playwright** (E2E) + **`node --test`**
+(API). Le front se déploie en statique (`dist/`), l'API comme service séparé.
+
+## Documentation
+
+| Document | Contenu |
+| --- | --- |
+| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Technos & versions, arborescence commentée, rôle des fichiers clés, flux de données, i18n, région/TVA, API |
+| [docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md) | Installer/lancer, tester, modifier un texte, ajouter/réordonner une fonctionnalité, ajouter une langue, conventions de commit, workflow Trello |
+| [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) | Build front + API, variables d'environnement, procédure de mise en prod, points à confirmer |
+| [docs/CHANGELOG-REFONTE.md](./docs/CHANGELOG-REFONTE.md) | Lots de refonte (11/08 mergé, 18/08) : cartes traitées, fichiers touchés, décisions |
+
+---
+
+Construit à partir des artefacts HTML officiels placés à la racine du dépôt :
 
 | Artefact | Rôle |
 | --- | --- |
@@ -31,7 +54,7 @@ npm run lint     # eslint
 | Route | Page | Ticket Trello |
 | --- | --- | --- |
 | `/` | Landing (hero, pour qui, fonctionnalités, tarifs, témoignages, CTA) | — |
-| `/fonctionnalites` | Détail des 6 fonctionnalités | — |
+| `/fonctionnalites` | Détail des fonctionnalités (5 blocs numérotés + bloc final Rapports) | — |
 | `/faq` | FAQ (28 questions, recherche + accordéon) | — |
 | `/offres` · `/offres/:cible` | Fiches produit praticien / laboratoire / centre dentaire | `VMyYd5Rz` |
 | `/souscrire` | Formulaire d'achat (profil, formule, n° Ordre ou SIRET, Stripe/PayPal) | `R91Dk6yc`, `Hshtp7o6`, `XKwav4T8` |
@@ -57,8 +80,9 @@ src/
   context/        RegionContext.jsx  (région détectée + mode HT/TTC)
   lib/            geo.js             (détection de région, sans appel réseau)
   pages/          Landing, Fonctionnalites, Faq, Offres, Offre, Souscrire,
-                  Evenements, Contact, Legal, Equipe
-  data/           features.js, faq.js, pricing.js, offers.js, events.js, legal.js
+                  Evenements, Contact, Legal   (Equipe supprimée ; /equipe → /)
+  data/           features.js, faq.js, pricing.js, offers.js, events.js,
+                  legal.js, reviews.js  (avis Google — à renseigner)
   i18n/           showcase.js (dictionnaire artefact FR/EN/ES),
                   site.js (clés ajoutées pour les tickets [Site]),
                   content.js (legacy), LanguageContext.jsx
